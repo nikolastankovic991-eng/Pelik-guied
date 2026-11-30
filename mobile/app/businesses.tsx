@@ -6,6 +6,8 @@ import { groups } from "../data/categories";
 
 const villages = ["Victoria", "Xagħra", "Nadur", "Qala", "Għajnsielem", "Xewkija", "Żebbuġ", "Għarb", "Għasri", "Munxar", "Fontana", "Kerċem", "San Lawrenz", "Sannat", "Marsalforn", "Xlendi"];
 
+const accommodationCategories = new Set(["Hotels & Accommodation", "Guesthouses, B&Bs & Farmhouses", "Holiday Apartments & Villas"]);
+
 function normalizeSearchText(value: string) {
   return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 }
@@ -94,9 +96,10 @@ export default function Businesses() {
 
   const filtered = rows.filter(item => {
     const inGroup = !group || (groups.find(g => g.title === group)?.items.some(category => category === item.category) ?? false);
+    const allowedCategory = !accommodationCategories.has(item.category);
     const inVillage = !village || normalizeSearchText(item.village || "") === normalizeSearchText(village);
     const searchText = normalizeSearchText([item.business_name, item.category, item.village || "", item.address || "", item.description || ""].join(" "));
-    return inGroup && inVillage && searchText.includes(normalizeSearchText(query));
+    return allowedCategory && inGroup && inVillage && searchText.includes(normalizeSearchText(query));
   });
 
   return (
@@ -150,6 +153,10 @@ export default function Businesses() {
           );
         }}
       />
+      <View style={s.resultToolbar}>
+        <Text style={s.resultCount}>{loading && rows.length === 0 ? "Loading businesses…" : `${filtered.length} ${filtered.length === 1 ? "business" : "businesses"} found`}</Text>
+        {query || group || village ? <Pressable accessibilityRole="button" accessibilityLabel="Clear all business filters" onPress={() => { setQuery(""); setGroup(""); setVillage(""); }}><Text style={s.clearFilters}>Clear filters</Text></Pressable> : null}
+      </View>
       {loading && rows.length === 0 ? (
         <View style={s.state}><ActivityIndicator color="#073D34" size="large" /><Text style={s.stateText}>Loading local businesses…</Text></View>
       ) : error && rows.length === 0 ? (
@@ -202,6 +209,9 @@ const s = StyleSheet.create({
   refreshNotice: { color: "#8A5A16", backgroundColor: "#FFF3D8", borderRadius: 9, padding: 10, marginBottom: 8, fontSize: 12 },
   search: { backgroundColor: "#fff", padding: 14, borderRadius: 12, marginBottom: 12, color: "#24332E" },
   filters: { flexGrow: 0, maxHeight: 44 },
+  resultToolbar: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 2, paddingVertical: 8 },
+  resultCount: { color: "#65736B", fontSize: 12, fontWeight: "700" },
+  clearFilters: { color: "#0A6B56", fontSize: 12, fontWeight: "800", textDecorationLine: "underline" },
   chip: { paddingVertical: 9, paddingHorizontal: 13, borderRadius: 20, backgroundColor: "#E8E9E1", marginRight: 8, marginBottom: 10 },
   active: { backgroundColor: "#073D34" },
   chipText: { color: "#073D34", fontWeight: "700", fontSize: 12 },
