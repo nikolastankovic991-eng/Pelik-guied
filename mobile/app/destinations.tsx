@@ -13,7 +13,7 @@ type Place = {
 };
 
 function normalizeSearchText(value: string) {
-  return value.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().trim();
+  return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 }
 
 function isHttpUrl(value?: string) {
