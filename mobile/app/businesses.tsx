@@ -4,6 +4,8 @@ import { useLocalSearchParams } from "expo-router";
 import { supabase } from "../lib/supabase";
 import { groups } from "../data/categories";
 
+const villages = ["Victoria", "Xagħra", "Nadur", "Qala", "Għajnsielem", "Xewkija", "Żebbuġ", "Għarb", "Għasri", "Munxar", "Fontana", "Kerċem", "San Lawrenz", "Sannat", "Marsalforn", "Xlendi"];
+
 function isHttpUrl(value?: string | null) {
   if (!value) return false;
   try {
@@ -50,6 +52,7 @@ export default function Businesses() {
   const [error, setError] = useState("");
   const [query, setQuery] = useState("");
   const [group, setGroup] = useState(params.group || "");
+  const [village, setVillage] = useState("");
   const [reload, setReload] = useState(0);
   const [refreshing, setRefreshing] = useState(false);
 
@@ -87,8 +90,9 @@ export default function Businesses() {
 
   const filtered = rows.filter(item => {
     const inGroup = !group || (groups.find(g => g.title === group)?.items.some(category => category === item.category) ?? false);
-    const searchText = [item.business_name, item.category, item.village || "", item.description || ""].join(" ").toLowerCase();
-    return inGroup && searchText.includes(query.trim().toLowerCase());
+    const inVillage = !village || (item.village || "").toLowerCase() === village.toLowerCase();
+    const searchText = [item.business_name, item.category, item.village || "", item.address || "", item.description || ""].join(" ").toLowerCase();
+    return inGroup && inVillage && searchText.includes(query.trim().toLowerCase());
   });
 
   return (
@@ -122,6 +126,26 @@ export default function Businesses() {
           );
         }}
       />
+      <FlatList
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        data={["All villages", ...villages]}
+        keyExtractor={item => item}
+        style={s.filters}
+        renderItem={({ item }) => {
+          const selected = item === "All villages" ? !village : village === item;
+          return (
+            <Pressable
+              onPress={() => setVillage(item === "All villages" ? "" : item)}
+              accessibilityRole="button"
+              accessibilityState={{ selected }}
+              style={[s.chip, selected && s.active]}
+            >
+              <Text style={[s.chipText, selected && s.activeText]}>{item}</Text>
+            </Pressable>
+          );
+        }}
+      />
       {loading && rows.length === 0 ? (
         <View style={s.state}><ActivityIndicator color="#073D34" size="large" /><Text style={s.stateText}>Loading local businesses…</Text></View>
       ) : error && rows.length === 0 ? (
@@ -142,7 +166,7 @@ export default function Businesses() {
             <View style={s.state}>
               <Text style={s.emptyTitle}>{rows.length ? "No matches found" : "Be the first to discover local listings"}</Text>
               <Text style={s.stateText}>{rows.length ? "Try another search or category." : "New businesses appear here after they have been reviewed and approved."}</Text>
-              {query || group ? <Pressable accessibilityRole="button" onPress={() => { setQuery(""); setGroup(""); }} style={s.retry}><Text style={s.retryText}>Clear filters</Text></Pressable> : null}
+              {query || group || village ? <Pressable accessibilityRole="button" onPress={() => { setQuery(""); setGroup(""); setVillage(""); }} style={s.retry}><Text style={s.retryText}>Clear filters</Text></Pressable> : null}
             </View>
           }
           renderItem={({ item }) => (
