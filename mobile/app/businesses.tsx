@@ -7,7 +7,7 @@ import { groups } from "../data/categories";
 const villages = ["Victoria", "Xagħra", "Nadur", "Qala", "Għajnsielem", "Xewkija", "Żebbuġ", "Għarb", "Għasri", "Munxar", "Fontana", "Kerċem", "San Lawrenz", "Sannat", "Marsalforn", "Xlendi"];
 
 function normalizeSearchText(value: string) {
-  return value.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().trim();
+  return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 }
 
 function isHttpUrl(value?: string | null) {
