@@ -47,8 +47,8 @@ export default function Submit() {
   );
 
   async function send() {
-    if (!name.trim() || !category || !village) {
-      Alert.alert("Missing information", "Business name, category and village are required.");
+    if (!name.trim() || !category) {
+      Alert.alert("Missing information", "Business name and category are required.");
       return;
     }
     if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
@@ -77,7 +77,7 @@ export default function Submit() {
       const { error } = await supabase.from("business_submissions").insert({
         business_name: name.trim(),
         category,
-        village,
+        village: village || null,
         address: address.trim() || null,
         phone: phone.trim() || null,
         email: email.trim() || null,
@@ -121,7 +121,7 @@ export default function Submit() {
         </View>
       ))}
 
-      <Text style={s.label}>Village *</Text>
+      <Text style={s.label}>Village (optional)</Text>
       <View style={s.options}>
         {villages.map(item => (
           <Pressable key={item} onPress={() => setVillage(item)} accessibilityRole="radio" accessibilityState={{ selected: village === item }} style={[s.option, village === item && s.selected]}>
