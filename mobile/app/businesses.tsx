@@ -6,6 +6,10 @@ import { groups } from "../data/categories";
 
 const villages = ["Victoria", "Xagħra", "Nadur", "Qala", "Għajnsielem", "Xewkija", "Żebbuġ", "Għarb", "Għasri", "Munxar", "Fontana", "Kerċem", "San Lawrenz", "Sannat", "Marsalforn", "Xlendi"];
 
+function normalizeSearchText(value: string) {
+  return value.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().trim();
+}
+
 function isHttpUrl(value?: string | null) {
   if (!value) return false;
   try {
@@ -90,9 +94,9 @@ export default function Businesses() {
 
   const filtered = rows.filter(item => {
     const inGroup = !group || (groups.find(g => g.title === group)?.items.some(category => category === item.category) ?? false);
-    const inVillage = !village || (item.village || "").toLowerCase() === village.toLowerCase();
-    const searchText = [item.business_name, item.category, item.village || "", item.address || "", item.description || ""].join(" ").toLowerCase();
-    return inGroup && inVillage && searchText.includes(query.trim().toLowerCase());
+    const inVillage = !village || normalizeSearchText(item.village || "") === normalizeSearchText(village);
+    const searchText = normalizeSearchText([item.business_name, item.category, item.village || "", item.address || "", item.description || ""].join(" "));
+    return inGroup && inVillage && searchText.includes(normalizeSearchText(query));
   });
 
   return (
