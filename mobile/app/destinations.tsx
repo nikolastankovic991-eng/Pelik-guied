@@ -12,6 +12,10 @@ type Place = {
   tags?: string;
 };
 
+function normalizeSearchText(value: string) {
+  return value.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().trim();
+}
+
 function isHttpUrl(value?: string) {
   if (!value) return false;
   try { const url = new URL(value); return url.protocol === "https:" || url.protocol === "http:"; } catch { return false; }
@@ -68,7 +72,7 @@ export default function Destinations() {
   }
 
   const filteredPlaces = places.filter((place) => {
-    const matchesSearch = [place.name, place.description, place.tags || ""].join(" ").toLowerCase().includes(query.trim().toLowerCase());
+    const matchesSearch = normalizeSearchText([place.name, place.description, place.tags || ""].join(" ")).includes(normalizeSearchText(query));
     const matchesTag = !selectedTag || (place.tags || "").toLowerCase().split(/\s+/).includes(selectedTag);
     return matchesSearch && matchesTag;
   });
