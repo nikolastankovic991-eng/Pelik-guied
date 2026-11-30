@@ -7,6 +7,7 @@ This is the separate native mobile app project. The existing public website rema
 - Gozo destination feed with search, beach/hiking/history/nature filters, photo credits, Google Maps links and safe image fallbacks
 - Live business directory from Supabase, showing approved and published records only, with search, category filters, refresh and safe contact links
 - Google Maps links for business locations
+- Claim, correction and removal request link for each approved business listing
 - Free business application form with category and village selection
 - Required privacy acknowledgement and basic email, website and photo-link validation
 - Every new application is submitted as pending, unpublished and unfeatured
