@@ -32,9 +32,9 @@ The live project uses `admin_users`, `business_submissions`, `businesses`, and `
 
 Do not run the older draft schema in `supabase/schema.sql` against this live project without reconciling its different table names (`user_roles` and `business_listings`) with the existing live schema.
 
-## Current data state (26 November 2026)
+## Current data state (30 November 2026)
 
-As of 28 November 2026, the live database contains 75 approved and published Gozo businesses, 14 rejected business records, zero pending applications and zero claim requests. The public directory displays only the 75 approved/published records. A check of the published records found no hotel or accommodation categories. The 21 destination records are maintained separately in data/gozo-places.json.
+As of 30 November 2026, the live database contains 75 approved and published Gozo businesses, 14 rejected business records, zero pending applications and zero claim requests. The public directory displays only the 75 approved/published records. A check of the published records found no hotel or accommodation categories. The 21 destination records are maintained separately in data/gozo-places.json.
 
 ## Install the website on iPhone
 
