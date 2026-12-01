@@ -106,7 +106,12 @@ export default function Destinations() {
                 {item.imageCredit}{isHttpUrl(item.imageCreditUrl) ? <> · <Text accessibilityRole="link" accessibilityLabel={`Photo source for ${item.name}`} onPress={() => openExternal(item.imageCreditUrl)} style={s.link}>Photo source</Text></> : null}
               </Text>
             ) : null}
-            {isHttpUrl(item.mapUrl) ? <Pressable accessibilityRole="link" accessibilityLabel={`Open ${item.name} in Google Maps`} onPress={() => openExternal(item.mapUrl)} style={s.button}><Text style={s.buttonText}>Open in Google Maps ↗</Text></Pressable> : null}
+            {isHttpUrl(item.mapUrl) ? (
+              <View style={s.mapActions}>
+                <Pressable accessibilityRole="link" accessibilityLabel={`View ${item.name} on Google Maps`} onPress={() => openExternal(item.mapUrl)} style={s.button}><Text style={s.buttonText}>View on map ↗</Text></Pressable>
+                <Pressable accessibilityRole="link" accessibilityLabel={`Get directions to ${item.name}`} onPress={() => openExternal(`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(item.name + " Gozo Malta")}`)} style={s.secondaryButton}><Text style={s.secondaryButtonText}>Get directions</Text></Pressable>
+              </View>
+            ) : null}
           </View>
         </View>
       )}
@@ -140,6 +145,9 @@ const s = StyleSheet.create({
   desc: { color: "#46544D", lineHeight: 21, marginTop: 6 },
   credit: { fontSize: 10, color: "#68736D", marginTop: 9 },
   link: { color: "#0C6754", textDecorationLine: "underline" },
-  button: { backgroundColor: "#073D34", padding: 12, borderRadius: 10, alignSelf: "flex-start", marginTop: 13 },
-  buttonText: { color: "#fff", fontWeight: "700" }
+  mapActions: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 9, marginTop: 13 },
+  button: { backgroundColor: "#073D34", padding: 12, borderRadius: 10, alignSelf: "flex-start" },
+  buttonText: { color: "#fff", fontWeight: "700" },
+  secondaryButton: { backgroundColor: "#E8E9E1", padding: 12, borderRadius: 10, alignSelf: "flex-start" },
+  secondaryButtonText: { color: "#073D34", fontWeight: "800" }
 });
