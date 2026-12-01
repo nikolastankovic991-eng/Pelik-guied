@@ -3,7 +3,7 @@
 This is the separate native mobile app project. The existing public website remains in place.
 
 ## App features currently implemented
-- Home screen with Gozo Guide branding, accessible category navigation, app icon and native splash configuration
+- Home screen with Gozo Guide branding, direct Explore and Businesses actions, responsive category navigation, app icon and native splash configuration
 - Gozo destination feed with accent-insensitive search, beach/hiking/history/nature filters, live result count, clear-filters control, category tags on each place card, photo credits, Google Maps location and one-tap directions, plus safe image fallbacks
 - Live business directory from Supabase, showing approved and published records only, with accent-insensitive search, category and village filters, live result count, clear-filters control, pull-to-refresh, safe contact links and one-tap Google Maps directions
 - Google Maps links for business locations
