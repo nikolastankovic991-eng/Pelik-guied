@@ -100,6 +100,7 @@ export default function Destinations() {
           <DestinationPhoto place={item} />
           <View style={s.body}>
             <Text style={s.title}>{item.name}</Text>
+            {item.tags ? <View style={s.placeTags}>{item.tags.split(/\\s+/).filter(Boolean).map(tag => <View key={tag} style={s.placeTag}><Text style={s.placeTagText}>{({ beach: "Beach", hiking: "Hiking trail", history: "History", nature: "Nature", cafe: "Food & drink" } as Record<string, string>)[tag] || tag}</Text></View>)}</View> : null}
             <Text style={s.desc}>{item.description}</Text>
             {item.imageCredit ? (
               <Text style={s.credit}>
@@ -142,6 +143,9 @@ const s = StyleSheet.create({
   placeholderText: { color: "#E7C56B", fontWeight: "900", letterSpacing: 4, fontSize: 18 },
   body: { padding: 16 },
   title: { fontSize: 19, fontWeight: "800", color: "#073D34" },
+  placeTags: { flexDirection: "row", flexWrap: "wrap", gap: 6, marginTop: 9, marginBottom: 3 },
+  placeTag: { backgroundColor: "#E8E9E1", borderRadius: 14, paddingVertical: 5, paddingHorizontal: 9 },
+  placeTagText: { color: "#355247", fontSize: 10, fontWeight: "800" },
   desc: { color: "#46544D", lineHeight: 21, marginTop: 6 },
   credit: { fontSize: 10, color: "#68736D", marginTop: 9 },
   link: { color: "#0C6754", textDecorationLine: "underline" },
