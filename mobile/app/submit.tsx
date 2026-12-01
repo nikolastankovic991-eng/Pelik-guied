@@ -55,6 +55,10 @@ export default function Submit() {
       Alert.alert("Check email", "Please enter a valid email address.");
       return;
     }
+    if (phone.trim() && phone.trim().replace(/[^0-9]/g, "").length < 5) {
+      Alert.alert("Check phone number", "Please enter a valid business phone number, or leave the field empty.");
+      return;
+    }
     if (website.trim() && !validWebAddress(website)) {
       Alert.alert("Check website", "Please include https:// or http:// at the beginning of the website address.");
       return;
@@ -123,6 +127,9 @@ export default function Submit() {
 
       <Text style={s.label}>Village (optional)</Text>
       <View style={s.options}>
+        <Pressable onPress={() => setVillage("")} accessibilityRole="radio" accessibilityState={{ selected: !village }} style={[s.option, !village && s.selected]}>
+          <Text style={[s.optionText, !village && s.selectedText]}>{!village ? "✓  " : ""}Not selected</Text>
+        </Pressable>
         {villages.map(item => (
           <Pressable key={item} onPress={() => setVillage(item)} accessibilityRole="radio" accessibilityState={{ selected: village === item }} style={[s.option, village === item && s.selected]}>
             <Text style={[s.optionText, village === item && s.selectedText]}>{village === item ? "✓  " : ""}{item}</Text>
