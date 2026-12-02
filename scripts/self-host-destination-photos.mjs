@@ -23,10 +23,18 @@ async function getThumbnail(filename) {
     action: "query", format: "json", prop: "imageinfo",
     titles: `File:${filename}`, iiprop: "url", iiurlwidth: "1200"
   });
-  const response = await fetch(`https://commons.wikimedia.org/w/api.php?${params}`, {
-    headers: { "User-Agent": "PELIKGuide/1.0 (destination photo hosting; contact via repository)" }
-  });
-  if (!response.ok) throw new Error(`Commons API returned HTTP ${response.status} for ${filename}`);
+  let response;
+  for (let attempt = 0; attempt < 6; attempt++) {
+    response = await fetch(`https://commons.wikimedia.org/w/api.php?${params}`, {
+      headers: { "User-Agent": "PELIKGuide/1.0 (destination photo hosting; contact via repository)" }
+    });
+    if (response.ok) break;
+    if (response.status !== 429 && response.status < 500) throw new Error(`Commons API returned HTTP ${response.status} for ${filename}`);
+    const retryAfter = Number(response.headers.get("retry-after")) || Math.min(60, 5 * (attempt + 1));
+    console.log(`Commons rate limit for ${filename}; retrying in ${retryAfter}s`);
+    await new Promise(resolve => setTimeout(resolve, retryAfter * 1000));
+  }
+  if (!response?.ok) throw new Error(`Commons API remained unavailable for ${filename}`);
   const json = await response.json();
   const page = Object.values(json.query?.pages || {})[0];
   const info = page?.imageinfo?.[0];
@@ -50,6 +58,7 @@ for (const place of places) {
   await writeFile(path.join(outputDir, filenameOut), bytes);
   place.imageUrl = `${baseUrl}/${filenameOut}`;
   console.log(`Downloaded ${place.name}: ${bytes.length} bytes`);
+  await new Promise(resolve => setTimeout(resolve, 1500));
 }
 await writeFile(dataPath, JSON.stringify(places, null, 2) + "\n");
 console.log(`Self-hosted ${places.length} licensed destination photos.`);
