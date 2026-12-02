@@ -100,7 +100,7 @@ export default function Destinations() {
           <DestinationPhoto place={item} />
           <View style={s.body}>
             <Text style={s.title}>{item.name}</Text>
-            {item.tags ? <View style={s.placeTags}>{item.tags.split(/\\s+/).filter(Boolean).map(tag => <View key={tag} style={s.placeTag}><Text style={s.placeTagText}>{({ beach: "Beach", hiking: "Hiking trail", history: "History", nature: "Nature", cafe: "Food & drink" } as Record<string, string>)[tag] || tag}</Text></View>)}</View> : null}
+            {item.tags ? <View style={s.placeTags}>{item.tags.split(/\s+/).filter(Boolean).map(tag => <View key={tag} style={s.placeTag}><Text style={s.placeTagText}>{({ beach: "Beach", hiking: "Hiking trail", history: "History", nature: "Nature", cafe: "Food & drink" } as Record<string, string>)[tag] || tag}</Text></View>)}</View> : null}
             <Text style={s.desc}>{item.description}</Text>
             {item.imageCredit ? (
               <Text style={s.credit}>
