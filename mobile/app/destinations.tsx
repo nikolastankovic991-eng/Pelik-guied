@@ -138,7 +138,7 @@ const s = StyleSheet.create({
   emptyTitle: { color: "#073D34", fontWeight: "800", fontSize: 17 },
   emptyText: { color: "#65736B", textAlign: "center" },
   card: { backgroundColor: "#fff", borderRadius: 18, overflow: "hidden", marginBottom: 15 },
-  image: { width: "100%", height: 190, backgroundColor: "#E4E7E2" },
+  image: { width: "100%", height: 245, backgroundColor: "#E4E7E2" },
   imagePlaceholder: { width: "100%", height: 130, backgroundColor: "#073D34", alignItems: "center", justifyContent: "center" },
   placeholderText: { color: "#E7C56B", fontWeight: "900", letterSpacing: 4, fontSize: 18 },
   body: { padding: 16 },
