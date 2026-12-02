@@ -31,7 +31,7 @@ if (!Array.isArray(places) || places.length === 0) {
         }
       }
     }
-    if (place.imageUrl && !((place.imageUrl.includes("upload.wikimedia.org/wikipedia/commons/thumb/") && place.imageUrl.includes("/800px-")) || (place.imageUrl.includes("commons.wikimedia.org/wiki/Special:FilePath/") && place.imageUrl.includes("?width=1024")))) errors.push(`${place.name}: imageUrl must use an optimized Wikimedia image URL.`);
+    if (place.imageUrl && !(place.imageUrl.startsWith("https://nikolastankovic991-eng.github.io/Pelik-guied/assets/destinations/") || (place.imageUrl.includes("upload.wikimedia.org/wikipedia/commons/thumb/") && place.imageUrl.includes("/800px-")) || (place.imageUrl.includes("commons.wikimedia.org/wiki/Special:FilePath/") && place.imageUrl.includes("?width=1024")))) errors.push(`${place.name}: imageUrl must use a self-hosted project image or an optimized Wikimedia image URL.`);
     if (place.imageCredit && !/(CC BY-SA|CC0|Public domain)/i.test(place.imageCredit)) errors.push(`${place.name}: photo credit must state a commercial-use-compatible licence.`);
     if (place.imageCredit && /CC BY-NC|NonCommercial/i.test(place.imageCredit)) errors.push(`${place.name}: non-commercial-only images are not permitted.`);
     if (place.mapUrl && !place.mapUrl.includes("google.com/maps")) errors.push(`${place.name}: mapUrl must point to Google Maps.`)
