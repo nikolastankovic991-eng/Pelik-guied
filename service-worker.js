@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "gozo-guide-shell-";
-const CACHE_NAME = "gozo-guide-shell-v12";
+const CACHE_NAME = "gozo-guide-shell-v13";
 const APP_SHELL = [
   "./",
   "./index.html",
