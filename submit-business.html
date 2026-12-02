@@ -70,7 +70,9 @@ form.addEventListener('submit',async e=>{
   form.reset();subCategory.replaceChildren();const prompt=document.createElement('option');prompt.value='';prompt.textContent='Choose main category first';subCategory.append(prompt);subCategory.disabled=true;
  }catch(error){
   console.error('Business application submission failed:',error);
-  msg.className='err';msg.textContent='We could not submit your application just now. Please check your connection and try again.';
+  const detail=error&&typeof error.message==='string'?error.message:'Unknown browser or network error';
+  const code=error&&error.code?' ('+error.code+')':'';
+  msg.className='err';msg.textContent='We could not submit your application. Technical detail: '+detail+code+'. Please send us a screenshot of this message.';
  }
  msg.style.display='block';btn.disabled=false;btn.textContent='Submit for review';
 });
