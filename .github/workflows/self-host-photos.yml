@@ -10,7 +10,6 @@ permissions:
 
 jobs:
   download-and-commit:
-    if: "!contains(github.event.head_commit.message, '[skip ci]')"
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -31,6 +30,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "Destination photos are already current."
           else
-            git commit -m "Self-host licensed Gozo destination photos [skip ci]"
+            git commit -m "Self-host licensed Gozo destination photos "
             git push
           fi
