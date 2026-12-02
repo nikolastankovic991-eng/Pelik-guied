@@ -73,10 +73,10 @@ button:focus-visible, a:focus-visible, input:focus-visible {outline:3px solid #d
 .search button {white-space:nowrap;flex:0 0 auto}
 .search input {width:100%;min-width:0}
 .search input::placeholder {color:#8b918d;opacity:1}
-.place img {display:block;width:100%;height:180px;object-fit:cover}
+.place img {display:block;width:100%;height:245px;object-fit:cover}
 .photo-credit {font-size:11px;color:#68756f;margin-top:8px}
 @media(max-width:420px){.search{gap:4px}.search input{padding:12px 9px;font-size:14px}.search button{padding:12px 13px;font-size:14px}.hero p{font-size:17px}}
-.place img {background:#e7e5dc}
+.place img {background:#e7e5dc}\n.place-image-fallback{height:245px;display:flex;align-items:flex-end;padding:20px;color:#fff;font-size:23px;font-weight:800;letter-spacing:.2px;background:linear-gradient(145deg,#0b2923,#276b58 55%,#d6ad68);}
 .place a:hover {text-decoration:underline}
 .category:focus-visible {outline:3px solid var(--gold);outline-offset:3px}
 
@@ -186,7 +186,7 @@ section {padding:55px 6%}
 
 }
 
-.place img {width:100%;height:180px;object-fit:cover}
+.place img {width:100%;height:245px;object-fit:cover}
 
 .place-content {padding:18px}
 
@@ -292,7 +292,7 @@ footer{padding-bottom:35px}
  .category{min-height:112px;padding:14px 8px;font-size:14px}
  .category .emoji{font-size:29px}
  .places{grid-template-columns:1fr;gap:15px}
- .place img{height:205px}
+ .place img{height:245px}
  .register{margin:5px 15px 35px;padding:35px 20px}
  .mobile-nav{position:fixed;z-index:50;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid #e5e2d8;padding:8px 6px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -5px 22px #102c2214}
  .mobile-nav a{color:#52625b;text-decoration:none;text-align:center;font-size:11px;font-weight:700;padding:4px 2px}
@@ -442,7 +442,15 @@ async function loadGozoDirectory() {
         image.src = place.imageUrl;
         image.alt = place.imageAlt || place.name + ', Gozo';
         image.loading = 'lazy';
-        image.onerror = () => image.remove();
+        image.decoding = 'async';
+        image.onerror = () => {
+          const fallback = document.createElement('div');
+          fallback.className = 'place-image-fallback';
+          fallback.textContent = place.name;
+          fallback.setAttribute('role', 'img');
+          fallback.setAttribute('aria-label', place.name + ', Gozo destination photo unavailable');
+          image.replaceWith(fallback);
+        };
         card.append(image);
       }
       const content = document.createElement('div');
