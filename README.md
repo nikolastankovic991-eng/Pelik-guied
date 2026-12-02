@@ -34,7 +34,7 @@ Do not run the older draft schema in `supabase/schema.sql` against this live pro
 
 ## Current data state (30 November 2026)
 
-As of 30 November 2026, the live database contains 75 approved and published Gozo businesses, 14 rejected business records, zero pending applications and zero claim requests. The public directory displays only the 75 approved/published records. A check of the published records found no hotel or accommodation categories. The 21 destination records are maintained separately in data/gozo-places.json.
+As of 30 November 2026, the live database contains 75 approved and published Gozo businesses, 14 rejected business records, zero pending applications and zero claim requests. The public directory displays only the 75 approved/published records. A check of the published records found no hotel or accommodation categories. The 21 destination records are maintained separately in data/gozo-places.json. Their licensed photos are self-hosted in `assets/destinations/`, with photographer and licence credits retained.
 
 ## Install the website on iPhone
 
@@ -48,4 +48,6 @@ Open the public website in Safari, tap Share, then choose **Add to Home Screen**
 - Confirm business details and obtain permission for every photo before publishing.
 - Never publish the Supabase service-role key or other secret credentials.
 - Confirm hosting/deployment is configured; GitHub commits alone do not guarantee that the live website has updated.
+- GitHub Actions validates destination content, website JavaScript, TypeScript, Expo dependencies, and iOS/Android JavaScript bundles on relevant changes. These automated checks do not replace testing on physical devices.
+- The 21 curated destination photos are self-hosted in `assets/destinations/`; the attribution and licence details remain in `data/gozo-places.json`.
 - The atomic approval migration `20261126203940_atomic_business_approval` is recorded as applied in the live Supabase project.
