@@ -5,7 +5,7 @@
     "description": "A historic lighthouse with wide countryside and coastal views.",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Ta%E2%80%99%20%C4%A0urdan%20Lighthouse%20Gozo%20Malta",
     "type": "destination",
-    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Giordan_Lighthouse_and_surrounding_buildings.JPG?width=1200",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Giordan_Lighthouse_and_surrounding_buildings.JPG?width=1024",
     "imageAlt": "Ta’ Ġurdan Lighthouse and surrounding buildings in Għasri, Gozo",
     "imageCredit": "Photo: Wusel007 · CC BY-SA 3.0",
     "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Giordan_Lighthouse_and_surrounding_buildings.JPG"
@@ -16,7 +16,7 @@
     "description": "Explore Gozo’s fortified historic centre above Victoria.",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Cittadella%20Gozo%20Malta",
     "type": "destination",
-    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Cittadella%2C_Gozo.jpg?width=1200",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Cittadella%2C_Gozo.jpg?width=1024",
     "imageAlt": "The Cittadella in Gozo",
     "imageCredit": "Photo: John Cummings · CC BY-SA 4.0",
     "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:The_Cittadella,_Gozo.jpg"
@@ -27,7 +27,7 @@
     "description": "Discover Gozo’s prehistoric temple heritage.",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=%C4%A0gantija%20Temples%20Gozo%20Malta",
     "type": "destination",
-    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Templo_de_%C4%A0gantija%2C_isla_de_Gozo%2C_Malta%2C_2021-08-23%2C_DD_31-34_PAN.jpg?width=1200",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Templo_de_%C4%A0gantija%2C_isla_de_Gozo%2C_Malta%2C_2021-08-23%2C_DD_31-34_PAN.jpg?width=1024",
     "imageAlt": "Ġgantija prehistoric temples in Gozo",
     "imageCredit": "Photo: Diego Delso (delso.photo) · CC BY-SA 4.0",
     "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Templo_de_%C4%A0gantija,_isla_de_Gozo,_Malta,_2021-08-23,_DD_31-34_PAN.jpg"
@@ -38,7 +38,7 @@
     "description": "Gozo’s famous red-sand beach.",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Ramla%20Bay%20Gozo%20Malta",
     "type": "destination",
-    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/GozoRamla.jpg?width=1200",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/GozoRamla.jpg?width=1024",
     "imageAlt": "Ramla Bay, Gozo, Malta",
     "imageCredit": "Photo: Stefano Trezzi · CC BY-SA 3.0",
     "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:GozoRamla.jpg"
@@ -49,7 +49,7 @@
     "description": "A landmark basilica set in the Gozitan countryside.",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Ta%E2%80%99%20Pinu%20Sanctuary%20Gozo%20Malta",
     "type": "destination",
-    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Gozo_Ta'_Pinu.jpg?width=1200",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Gozo_Ta'_Pinu.jpg?width=1024",
     "imageAlt": "Ta’ Pinu Sanctuary in Gozo",
     "imageCredit": "Photo: Martin Galea · CC BY-SA 4.0",
     "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Gozo_Ta%27_Pinu.jpg"
@@ -60,7 +60,7 @@
     "description": "A dramatic coastal area known for its geological features.",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Dwejra%20Gozo%20Malta",
     "type": "destination",
-    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Dwejra%2C_Gozo.jpg?width=1200",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Dwejra%2C_Gozo.jpg?width=1024",
     "imageAlt": "Dwejra coastal landscape in Gozo",
     "imageCredit": "Photo: Bellina 09 · CC BY-SA 4.0",
     "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Dwejra,_Gozo.jpg"
@@ -71,7 +71,7 @@
     "description": "A lively seaside resort with restaurants and a promenade.",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Marsalforn%20Gozo%20Malta",
     "type": "destination",
-    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Panorama_of_Marsalforn%2C_Gozo.jpg?width=1200",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Panorama_of_Marsalforn%2C_Gozo.jpg?width=1024",
     "imageAlt": "Marsalforn seaside village in Gozo",
     "imageCredit": "Photo: Diepizza · CC BY-SA 4.0",
     "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Panorama_of_Marsalforn,_Gozo.jpg"
@@ -82,7 +82,7 @@
     "description": "A picturesque bay with waterfront dining.",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Xlendi%20Gozo%20Malta",
     "type": "destination",
-    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Zaljev_Xlendi%2C_otok_Gozo.jpg?width=1200",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Zaljev_Xlendi%2C_otok_Gozo.jpg?width=1024",
     "imageAlt": "Xlendi Bay in Gozo",
     "imageCredit": "Photo: August Dominus · CC0 1.0",
     "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Zaljev_Xlendi,_otok_Gozo.jpg"
@@ -93,7 +93,7 @@
     "description": "A richly decorated basilica in Victoria.",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=St%20George%E2%80%99s%20Basilica%20Gozo%20Malta",
     "type": "destination",
-    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/St_George's_Basilica_Victoria_Gozo.jpg?width=1200",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/St_George's_Basilica_Victoria_Gozo.jpg?width=1024",
     "imageAlt": "St George’s Basilica in Victoria, Gozo",
     "imageCredit": "Photo: NickGeorge1993 · CC BY-SA 3.0",
     "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:St_George%27s_Basilica_Victoria_Gozo.jpg"
@@ -104,7 +104,7 @@
     "description": "A scenic cave overlooking Ramla Bay.",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Mixta%20Cave%20Gozo%20Malta",
     "type": "destination",
-    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Tal-Mixta_Cave_-_Gozo.jpg?width=1200",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Tal-Mixta_Cave_-_Gozo.jpg?width=1024",
     "imageAlt": "Tal-Mixta Cave overlooking Ramla Bay, Gozo",
     "imageCredit": "Photo: Marika Caruana · CC BY-SA 4.0",
     "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Tal-Mixta_Cave_-_Gozo.jpg"
@@ -115,7 +115,7 @@
     "description": "A secluded inlet surrounded by steep valley sides.",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=M%C4%A1arr%20ix-Xini%20Gozo%20Malta",
     "type": "destination",
-    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Mgarr_ix-Xini_bay_and_tower.jpeg?width=1200",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Mgarr_ix-Xini_bay_and_tower.jpeg?width=1024",
     "imageAlt": "Mġarr ix-Xini bay and coastal tower in Gozo",
     "imageCredit": "Photo: Continentaleurope · CC BY-SA 4.0",
     "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Mgarr_ix-Xini_bay_and_tower.jpeg"
@@ -126,7 +126,7 @@
     "description": "A coastal swimming spot with views towards Comino.",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=%C4%A6ondoq%20ir-Rummien%20Gozo%20Malta",
     "type": "destination",
-    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Off_Hondoq_ir-Rummien.jpg?width=1200",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Off_Hondoq_ir-Rummien.jpg?width=1024",
     "imageAlt": "Coastal inlet at Ħondoq ir-Rummien, Gozo",
     "imageCredit": "Photo: Marika Caruana · CC BY-SA 4.0",
     "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Off_Hondoq_ir-Rummien.jpg"
@@ -137,7 +137,7 @@
     "description": "Clifftop scenery and walking routes.",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sanap%20Cliffs%20Gozo%20Malta",
     "type": "destination",
-    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Sanap_Cliffs_-_Gozo_Malta_1.jpg?width=1200",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Sanap_Cliffs_-_Gozo_Malta_1.jpg?width=1024",
     "imageAlt": "Sanap Cliffs in Gozo",
     "imageCredit": "Photo: Plutoworld · CC BY-SA 4.0",
     "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Sanap_Cliffs_-_Gozo_Malta_1.jpg"
@@ -148,7 +148,7 @@
     "description": "A narrow sea inlet framed by high cliffs.",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Wied%20il-G%C4%A7asri%20Gozo%20Malta",
     "type": "destination",
-    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Wied_il-Ghasri%2C_Gozo.jpg?width=1200",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Wied_il-Ghasri%2C_Gozo.jpg?width=1024",
     "imageAlt": "Wied il-Għasri coastal inlet in Gozo",
     "imageCredit": "Photo: Marika Caruana · CC BY-SA 4.0",
     "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Wied_il-Ghasri,_Gozo.jpg"
@@ -159,7 +159,7 @@
     "description": "A striking natural coastal arch.",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Wied%20il-Miela%C4%A7%20Gozo%20Malta",
     "type": "destination",
-    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Wied_il-Mielah.jpg?width=1200",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Wied_il-Mielah.jpg?width=1024",
     "imageAlt": "Wied il-Mielaħ natural coastal arch in Gozo",
     "imageCredit": "Photo: Bellina 09 · CC BY-SA 4.0",
     "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Wied_il-Mielah.jpg"
@@ -170,7 +170,7 @@
     "description": "A traditional windmill museum in Xagħra.",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Ta%E2%80%99%20Kola%20Windmill%20Gozo%20Malta",
     "type": "destination",
-    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Ta%E2%80%99_Kola_Windmill.jpg?width=1200",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Ta%E2%80%99_Kola_Windmill.jpg?width=1024",
     "imageAlt": "Ta’ Kola Windmill in Xagħra, Gozo",
     "imageCredit": "Photo: Cassarem · CC BY-SA 4.0",
     "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Ta%E2%80%99_Kola_Windmill.jpg"
@@ -181,7 +181,7 @@
     "description": "A green valley and countryside walking area.",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Il-Lunzjata%20Valley%20Gozo%20Malta",
     "type": "destination",
-    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Lunzjata_Valley_in_Kercem.jpg?width=1200",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Lunzjata_Valley_in_Kercem.jpg?width=1024",
     "imageAlt": "Il-Lunzjata Valley in Gozo",
     "imageCredit": "Photo: AntonellaVella · CC BY-SA 4.0",
     "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Lunzjata_Valley_in_Kercem.jpg"
@@ -192,7 +192,7 @@
     "description": "A prominent hill above Marsalforn.",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Tas-Salvatur%20Hill%20Gozo%20Malta",
     "type": "destination",
-    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Tas-Salvatur.jpg?width=1200",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Tas-Salvatur.jpg?width=1024",
     "imageAlt": "Tas-Salvatur Hill in Gozo",
     "imageCredit": "Photo: Sudika · CC BY-SA 3.0",
     "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Tas-Salvatur.jpg"
@@ -203,7 +203,7 @@
     "description": "Traditional salt pans along Gozo’s northern coast.",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Xwejni%20Salt%20Pans%20Gozo%20Malta",
     "type": "destination",
-    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Xwejni_Salt_Pans_01.jpg?width=1200",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Xwejni_Salt_Pans_01.jpg?width=1024",
     "imageAlt": "Xwejni Salt Pans on the coast of Gozo",
     "imageCredit": "Photo: G. Mannaerts · CC BY-SA 4.0",
     "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Xwejni_Salt_Pans_01.jpg"
@@ -214,7 +214,7 @@
     "description": "A quiet coastal inlet near Nadur.",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Da%C4%A7let%20Qorrot%20Gozo%20Malta",
     "type": "destination",
-    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Dahletqorrot1.JPG?width=1200",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Dahletqorrot1.JPG?width=1024",
     "imageAlt": "Daħlet Qorrot bay in Gozo",
     "imageCredit": "Photo: Wolljuergen · Public domain",
     "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Dahletqorrot1.JPG"
@@ -225,7 +225,7 @@
     "description": "A quiet red-sand beach on Gozo’s northeastern coast.",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=San+Blas+Bay+Gozo+Malta",
     "type": "destination",
-    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/The_EXOTIC_San_Blas_Bay.jpg?width=1200",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/The_EXOTIC_San_Blas_Bay.jpg?width=1024",
     "imageAlt": "San Blas Bay on Gozo",
     "imageCredit": "Photo: Noel.Pardi · CC BY-SA 4.0",
     "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:The_EXOTIC_San_Blas_Bay.jpg"
