@@ -31,6 +31,7 @@ on:
       - "manifest.webmanifest"
       - "service-worker.js"
       - "data/**"
+      - "assets/destinations/**"
       - "icons/**"
       - "SUPABASE_SETUP.md"
       - ".github/workflows/mobile-check.yml"
