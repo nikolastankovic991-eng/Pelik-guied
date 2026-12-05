@@ -75,6 +75,7 @@ footer{padding-bottom:35px}
  .mobile-nav a span{display:block;font-size:20px;margin-bottom:3px}
 }
 
+.saved-filter{border:1px solid #d8d8cf;border-radius:22px;padding:10px 15px;background:#fff;color:var(--green);font-weight:700;cursor:pointer}.saved-filter[aria-pressed=true]{background:var(--green);color:#fff}.save-business{border:1px solid #d8d8cf;border-radius:20px;background:#fff;color:var(--green);padding:9px 13px;font-weight:700;cursor:pointer;margin:8px 0 12px}.save-business[aria-pressed=true]{background:#f8e9e5;color:#8a352d;border-color:#e8c8c1}
 .subcategories{display:flex;flex-wrap:wrap;gap:9px;margin:-14px 0 26px}.subcategories[hidden]{display:none}.subfilter{background:#fff;border:1px solid #d8d8cf;border-radius:22px;padding:9px 14px;color:var(--green);cursor:pointer}.subfilter[aria-pressed=true]{background:var(--green);color:#fff}.category{font:inherit;font-weight:bold;cursor:pointer}
 </style>
   <link rel="manifest" href="manifest.webmanifest">
@@ -88,7 +89,7 @@ footer{padding-bottom:35px}
 <main id="directory">
   <div class="filters"><input id="search" type="search" aria-label="Search businesses" placeholder="Search by business, service or village"><select id="village" aria-label="Filter by village"><option value="">All Gozo villages</option></select></div>
   <div class="categories" id="categories" aria-label="Main business categories"></div><div class="subcategories" id="subcategories" aria-label="Subcategories" hidden></div>
-  <div class="sectionhead"><div><h2>Explore Gozo businesses</h2><p class="muted" id="count">Loading directory…</p></div><button id="clear" type="button">Clear filters</button></div>
+  <div class="sectionhead"><div><h2>Explore Gozo businesses</h2><p class="muted" id="count">Loading directory…</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="saved-filter" id="savedOnly" type="button" aria-pressed="false">♡ Saved</button><button id="clear" type="button">Clear filters</button></div></div>
   <div class="grid" id="businesses"></div>
   <div class="empty" id="empty" hidden><h3>We're building this directory.</h3><p>Business profiles appear here after approval for inclusion in Gozo Guide by PELIK. Business details can change, so please confirm important information directly with the business.</p></div>
   <section class="cta" id="list-business"><h2>Own a business in Gozo?</h2><p>Listing your business is completely free. There are no listing fees, subscriptions or paid placements. Every application is reviewed before publication.</p><a href="submit-business.html">Apply to be listed</a></section>
@@ -100,7 +101,11 @@ footer{padding-bottom:35px}
 <script>
 const categoryGroups=[["Eat & Drink","🍽️",["Restaurants & Cafés","Bars, Pubs & Nightlife","Bakeries, Butchers & Fishmongers","Supermarkets & Food Stores"]],["Places & Activities","🏝️",["Diving & Water Sports","Tours, Guides & Excursions","Activities & Attractions","Arts, Culture & Entertainment"]],["Transport & Rentals","🚗",["Car Rental","Scooter, Quad & Motorcycle Rental","Bicycle & E-bike Rental","Boat Rental & Charters","Taxi, Transfers & Minibus"]],["Shopping","🛍️",["Shopping & Retail","Clothing, Shoes & Accessories","Phone Shops & Mobile Accessories","Computers, IT & Electronics","Local Products, Farms & Crafts"]],["Health & Wellness","💆",["Pharmacies & Medical","Doctors, Dentists & Clinics","Hairdressers, Barbers & Beauty","Gyms, Sports & Wellness","Pets & Veterinary"]],["Home & Property","🏡",["Property & Real Estate","Hardware, DIY & Building Supplies","Home, Garden & Furniture","Repairs, Trades & Maintenance","Cleaning & Laundry"]],["Professional & Local Services","🛠️",["Professional & Business Services","Education & Childcare","Wedding & Event Services","Community & Public Services","Other local service"]]];
 const groupByCategory=Object.fromEntries(categoryGroups.flatMap(([name,,children])=>children.map(child=>[child,name])));
-let all=[],activeCategory="";
+let all=[],activeCategory="",showSavedOnly=false;
+const savedKey="pelik-gozo-saved-businesses-v1";
+let savedBusinesses=new Set();
+try{savedBusinesses=new Set(JSON.parse(localStorage.getItem(savedKey)||"[]"));}catch(error){console.warn("Saved businesses could not be loaded",error);}
+function persistSavedBusinesses(){try{localStorage.setItem(savedKey,JSON.stringify([...savedBusinesses]));}catch(error){console.warn("Saved businesses could not be stored",error);}}
 const categoryBox=document.getElementById("categories");
 
 const subcategoryBox=document.getElementById("subcategories");
@@ -134,7 +139,7 @@ function normalizeSearchText(value){
 }
 function render(){
  const q=normalizeSearchText(document.getElementById("search").value),v=document.getElementById("village").value;
- const visible=all.filter(x=>x.status==="approved"&&x.published===true&&x.category[0]!=="Hotels & Accommodation"&&x.category[0]!=="Guesthouses, B&Bs & Farmhouses"&&x.category[0]!=="Holiday Apartments & Villas"&&(!activeCategory||x.group===activeCategory)&&(!activeSubcategory||x.category.includes(activeSubcategory))&&(!v||x.locality===v)&&(!q||normalizeSearchText([x.name,x.description,x.locality,...x.category].join(" ")).includes(q)));
+ const visible=all.filter(x=>x.status==="approved"&&x.published===true&&x.category[0]!=="Hotels & Accommodation"&&x.category[0]!=="Guesthouses, B&Bs & Farmhouses"&&x.category[0]!=="Holiday Apartments & Villas"&&(!activeCategory||x.group===activeCategory)&&(!activeSubcategory||x.category.includes(activeSubcategory))&&(!showSavedOnly||savedBusinesses.has(x.id))&&(!v||x.locality===v)&&(!q||normalizeSearchText([x.name,x.description,x.locality,...x.category].join(" ")).includes(q)));
  document.querySelectorAll(".category").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.group===activeCategory)));
  renderSubcategories();
  const grid=document.getElementById("businesses");grid.replaceChildren();
@@ -143,6 +148,7 @@ function render(){
   if(x.imageUrl){const img=document.createElement("img");img.src=x.imageUrl;img.alt=x.name+" business photo";img.loading="lazy";img.onerror=()=>img.remove();card.append(img);}
   const body=document.createElement("div");body.className="cardbody";
   const h=document.createElement("h3");h.textContent=x.name;body.append(h);
+  const save=document.createElement("button");save.type="button";save.className="save-business";save.setAttribute("aria-pressed",String(savedBusinesses.has(x.id)));save.textContent=savedBusinesses.has(x.id)?"♥ Saved":"♡ Save";save.addEventListener("click",()=>{if(savedBusinesses.has(x.id))savedBusinesses.delete(x.id);else savedBusinesses.add(x.id);persistSavedBusinesses();render();});body.append(save);
   const meta=document.createElement("p");meta.className="muted";meta.textContent=[x.locality,x.address].filter(Boolean).join(" · ");body.append(meta);
   x.category.forEach(n=>{const tag=document.createElement("span");tag.className="pill";tag.textContent=n;body.append(tag);});
   const p=document.createElement("p");p.textContent=x.description;body.append(p);
@@ -154,7 +160,7 @@ function render(){
   card.append(body);grid.append(card);
  });
  const count=document.getElementById("count");
- count.textContent=visible.length+" approved business"+(visible.length===1?"":"es")+(activeSubcategory?" in "+activeSubcategory:activeCategory?" in "+activeCategory:"");
+ count.textContent=visible.length+" approved business"+(visible.length===1?"":"es")+(showSavedOnly?" · saved only":activeSubcategory?" in "+activeSubcategory:activeCategory?" in "+activeCategory:"");
  const empty=document.getElementById("empty");
  empty.hidden=visible.length>0;
  if(visible.length===0){
@@ -166,7 +172,8 @@ function render(){
 }
 document.getElementById("search").addEventListener("input",render);
 document.getElementById("village").addEventListener("change",render);
-document.getElementById("clear").addEventListener("click",()=>{document.getElementById("search").value="";document.getElementById("village").value="";activeCategory="";activeSubcategory="";render();});
+document.getElementById("savedOnly").addEventListener("click",()=>{showSavedOnly=!showSavedOnly;document.getElementById("savedOnly").setAttribute("aria-pressed",String(showSavedOnly));render();});
+document.getElementById("clear").addEventListener("click",()=>{document.getElementById("search").value="";document.getElementById("village").value="";activeCategory="";activeSubcategory="";showSavedOnly=false;document.getElementById("savedOnly").setAttribute("aria-pressed","false");render();});
 const db=window.supabase.createClient(window.PELIK_SUPABASE_URL,window.PELIK_SUPABASE_KEY);
 db.from("businesses").select("id,business_name,category,village,address,phone,email,website,description,image_url,status,published")
  .eq("status","approved").eq("published",true).order("business_name",{ascending:true})
