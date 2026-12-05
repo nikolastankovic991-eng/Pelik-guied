@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "gozo-guide-shell-";
-const CACHE_NAME = "gozo-guide-shell-v13";
+const CACHE_NAME = "gozo-guide-shell-v14";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -47,7 +47,7 @@ self.addEventListener("fetch", event => {
     return;
   }
 
-  if (url.pathname.endsWith(".json") || url.pathname.endsWith(".webmanifest") || url.pathname.endsWith(".svg") || url.pathname.endsWith(".png") || /\\.(?:jpe?g|webp|avif)$/i.test(url.pathname)) {
+  if (url.pathname.endsWith(".json") || url.pathname.endsWith(".webmanifest") || url.pathname.endsWith(".svg") || url.pathname.endsWith(".png") || /\.(?:jpe?g|webp|avif)$/i.test(url.pathname)) {
     event.respondWith(
       caches.open(CACHE_NAME).then(async cache => {
         const cached = await cache.match(request);
